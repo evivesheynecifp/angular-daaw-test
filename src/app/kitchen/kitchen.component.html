@@ -1,0 +1,48 @@
+<h2>Kitchen</h2>
+<p>Here you can create your own sushi roll!</p>
+
+<form formGroup="sushiForm" (ngSubmit)="onSubmit($event)" id="sushiForm">
+  <!-- Bloc 1: Base (single) -->
+  <h3>Base</h3>
+  <div *ngFor="let b of bases">
+    <label>
+      <input type="radio" formControlName="base" [value]="b.getName()" />
+      {{ b.getName() }} (${{ b.getPrice() }})
+    </label>
+  </div>
+
+  <!-- Bloc 2: Toppings (multiple) -->
+  <h3>Toppings</h3>
+  <div formArrayName="toppings">
+    <div *ngFor="let t of toppings; let i = index">
+      <label>
+        <input type="checkbox" formControlName="i" />
+        {{ t.getName() }} (${{ t.getPrice() }})
+      </label>
+    </div>
+  </div>
+
+  <!-- Bloc 3: Extras (multiple) -->
+  <h3>Extras</h3>
+  <div formArrayName="extras">
+    <div *ngFor="let e of extras; let i = index">
+      <label>
+        <input type="checkbox" formControlName="i" />
+        {{ e.getName() }} (${{ e.getPrice() }})
+      </label>
+    </div>
+  </div>
+
+  <!-- Bloc 4: Sauces (multiple) -->
+  <h3>Sauces</h3>
+  <div formArrayName="sauces">
+    <div *ngFor="let s of sauces; let i = index">
+      <label>
+        <input type="checkbox" formControlName="i" />
+        {{ s.getName() }} (${{ s.getPrice() }})
+      </label>
+    </div>
+  </div>
+
+  <button type="submit">Create Sushi</button>
+</form>
